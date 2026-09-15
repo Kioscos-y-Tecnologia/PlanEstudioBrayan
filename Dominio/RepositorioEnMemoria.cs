@@ -4,7 +4,8 @@ public class RepositorioEnMemoria : IRepositorioTurnos
 {
 private readonly List<Turno> _turnos = new();
     public void Guardar(Turno turno)
-    {
+    {   Turno? existente = ObtenerPorNumero(turno.NumeroTurno);
+         if (existente == null)
         _turnos.Add(turno);
     }
         public List<Turno> ObtenerTodos()

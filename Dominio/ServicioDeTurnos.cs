@@ -45,4 +45,8 @@ public class ServicioDeTurnos
         _repositorio.Guardar(turno);
         
     }
+      public List<Turno> ListarTurnos()
+    {
+        return _repositorio.ObtenerTodos();
+    }
 }
