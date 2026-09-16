@@ -20,7 +20,7 @@ public class ServicioDeTurnos
         Turno? turno = _repositorio.ObtenerPorNumero(numero);
 
         if (turno == null)
-        throw new InvalidOperationException("no existe numero con ese turno");
+    throw new TurnoNoEncontradoException(numero);
         turno.Llamar();
         _repositorio.Guardar(turno);
         
@@ -30,7 +30,7 @@ public class ServicioDeTurnos
         Turno? turno = _repositorio.ObtenerPorNumero(numero);
 
         if (turno == null)
-        throw new InvalidOperationException("no existe numero con ese turno");
+    throw new TurnoNoEncontradoException(numero);
         turno.Cancelar(motivo);
         _repositorio.Guardar(turno);
         
@@ -40,7 +40,7 @@ public class ServicioDeTurnos
         Turno? turno = _repositorio.ObtenerPorNumero(numero);
 
         if (turno == null)
-        throw new InvalidOperationException("no existe numero con ese turno");
+    throw new TurnoNoEncontradoException(numero);
         turno.Atender();
         _repositorio.Guardar(turno);
         
