@@ -1,11 +1,12 @@
 using Kiosco;
 using ApiTurnos.Dtos;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.AspNetCore.Authorization; 
 namespace ApiTurnos.Controllers;
 
 [ApiController]
 [Route("api/turnos")]
+[Authorize]
 public class TurnosController : ControllerBase
 {
     private readonly ServicioDeTurnos _servicio;
