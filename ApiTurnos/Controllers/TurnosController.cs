@@ -16,8 +16,8 @@ public class TurnosController : ControllerBase
     private readonly ServicioDeTurnos _servicio;
     private readonly IHubContext<TurnosHub> _hub;
     private readonly CacheDeTurnos _cache;
-
     private readonly ColaDeTareas _cola;
+
     public TurnosController(ServicioDeTurnos servicio, IHubContext<TurnosHub> hub, CacheDeTurnos cache, ColaDeTareas cola)
     {
         _servicio = servicio;
@@ -41,7 +41,7 @@ public class TurnosController : ControllerBase
         await _cache.InvalidarAsync();
         return Created($"/api/turnos/{turno.NumeroTurno}", ADto(turno));
     }
-
+//--------------------------------------------------------------------------------------------
     [HttpGet]
     public async Task<ActionResult<List<TurnoDto>>> Listar()
     {

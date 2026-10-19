@@ -17,7 +17,7 @@ public class TurnosDbContext : DbContext
         {
             turno.HasKey(t => t.NumeroTurno);
             turno.Property(t => t.NumeroTurno).ValueGeneratedNever(); 
-            turno.Property(t => t.Estado).HasConversion<string>();
+            turno.Property(t => t.Estado).HasConversion<string>().HasMaxLength(20);
         });
     }
 }

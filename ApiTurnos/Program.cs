@@ -57,7 +57,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddHostedService<TrabajadorDeAuditoria>();
 builder.Services.AddSingleton<ColaDeTareas>();
 builder.Services.AddDbContext<TurnosDbContext>(
-    opciones => opciones.UseSqlite("Data Source=turnos.db"));
+    opciones => opciones.UseSqlServer(builder.Configuration.GetConnectionString("TurnosDb")));
 builder.Services.AddScoped<IRepositorioTurnos, RepositorioEfCore>();
 builder.Services.AddScoped<ServicioDeTurnos>();
 

@@ -1,28 +1,26 @@
-
-
-namespace Kiosco;
+namespace Kiosco; //name espace es para crear un conjunto se puede ver como una casa con sus habitaciones 
   
-      public class Turno
+      public class Turno //esto es decir que hay una clase que es publica llamda turno 
 { 
-    public int NumeroTurno {get;}
+    public int NumeroTurno {get;} //un numero que se puede leer pero no modificar
     
-    public DateTime? HoraLlamado{get; private set;}
+    public DateTime? HoraLlamado{get; private set;} //una fecha que tiene hora se puede leer y agregar
 
-    public string? MotivoCancelacion{get;private set;}
+    public string? MotivoCancelacion{get;private set;} // texto se puede leer y agregar
 
-    public Estados Estado {get; private set;}
+    public Estados Estado {get; private set;} 
 
 
 
-  public Turno(int numeroTurno )
+  public Turno(int numeroTurno ) 
   { 
 
    if (numeroTurno <= 0)
-   throw new ArgumentException ("el numero es menor o igual a 0 y debe ser mayor", nameof (numeroTurno));
+   throw new ArgumentException ("el numero es menor o igual a 0 y debe ser mayor", nameof (numeroTurno)); //nameof si se hacen cambios de parametro 1 se identifique en ccaso que no deje copilar facilmente y 2 visual lo modifica autormaticamente 
 
     NumeroTurno = numeroTurno;
 
-    Estado = Estados.TurnoTomado ;
+    Estado = Estados.TurnoTomado ;  //en caso que no se cumpla la condicion pasa a estar en numero tomado
         
   }
 

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ApiTurnos.Migrations
 {
     /// <inheritdoc />
-    public partial class TurnosInicial : Migration
+    public partial class InicialSqlServer : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,10 +15,10 @@ namespace ApiTurnos.Migrations
                 name: "Turnos",
                 columns: table => new
                 {
-                    NumeroTurno = table.Column<int>(type: "INTEGER", nullable: false),
-                    HoraLlamado = table.Column<DateTime>(type: "TEXT", nullable: true),
-                    MotivoCancelacion = table.Column<string>(type: "TEXT", nullable: true),
-                    Estado = table.Column<string>(type: "TEXT", nullable: false)
+                    NumeroTurno = table.Column<int>(type: "int", nullable: false),
+                    HoraLlamado = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    MotivoCancelacion = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Estado = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false)
                 },
                 constraints: table =>
                 {

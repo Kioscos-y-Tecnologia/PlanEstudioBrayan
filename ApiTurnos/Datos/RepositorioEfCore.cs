@@ -29,6 +29,9 @@ public class RepositorioEfCore : IRepositorioTurnos
 
     public List<Turno> ObtenerTodos()
     {
-        return _contexto.Turnos.ToList();
+       
+        return _contexto.Turnos.AsNoTracking().ToList();
+        
     }
-}
+
+} 
