@@ -10,19 +10,20 @@ namespace Kiosco; //name espace es para crear un conjunto se puede ver como una 
 
     public Estados Estado {get; private set;} 
 
+    public int SedeId {get;}
 
+public Turno(int numeroTurno, int sedeId)
+{
+    if (numeroTurno <= 0)
+        throw new ArgumentException("el numero es menor o igual a 0 y debe ser mayor", nameof(numeroTurno));
 
-  public Turno(int numeroTurno ) 
-  { 
-
-   if (numeroTurno <= 0)
-   throw new ArgumentException ("el numero es menor o igual a 0 y debe ser mayor", nameof (numeroTurno)); //nameof si se hacen cambios de parametro 1 se identifique en ccaso que no deje copilar facilmente y 2 visual lo modifica autormaticamente 
+    if (sedeId <= 0)
+        throw new ArgumentException("la sede no es valida", nameof(sedeId));
 
     NumeroTurno = numeroTurno;
-
-    Estado = Estados.TurnoTomado ;  //en caso que no se cumpla la condicion pasa a estar en numero tomado
-        
-  }
+    SedeId = sedeId;
+    Estado = Estados.TurnoTomado;
+}
 
   public void Llamar()
  { 

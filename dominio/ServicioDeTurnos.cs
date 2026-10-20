@@ -8,10 +8,10 @@ public class ServicioDeTurnos
     {
         _repositorio = repositorio;
     }
-    public Turno TomarTurno()
+    public Turno TomarTurno(int sedeId)
     {
         int siguiente = _repositorio.ObtenerTodos().Count + 1;   
-        Turno turno = new Turno(siguiente);
+        Turno turno = new Turno(siguiente, sedeId);
         _repositorio.Guardar(turno);
         return turno;
     }

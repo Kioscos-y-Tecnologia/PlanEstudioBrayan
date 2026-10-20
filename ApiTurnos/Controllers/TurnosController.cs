@@ -34,13 +34,13 @@ public class TurnosController : ControllerBase
             turno.Estado.ToString(),
             turno.MotivoCancelacion);
     }
-       [HttpPost]
-    public async Task<ActionResult<TurnoDto>> Tomar()
-    {
-        Turno turno = _servicio.TomarTurno();
-        await _cache.InvalidarAsync();
-        return Created($"/api/turnos/{turno.NumeroTurno}", ADto(turno));
-    }
+      [HttpPost]
+public async Task<ActionResult<TurnoDto>> Tomar([FromBody] TomarTurnoRequest peticion)
+{
+    Turno turno = _servicio.TomarTurno(peticion.SedeId);
+    await _cache.InvalidarAsync();
+    return Created($"/api/turnos/{turno.NumeroTurno}", ADto(turno));
+}
 //--------------------------------------------------------------------------------------------
     [HttpGet]
     public async Task<ActionResult<List<TurnoDto>>> Listar()

@@ -22,6 +22,24 @@ namespace ApiTurnos.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Kiosco.Sede", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Sedes");
+                });
+
             modelBuilder.Entity("Kiosco.Turno", b =>
                 {
                     b.Property<int>("NumeroTurno")
@@ -36,11 +54,26 @@ namespace ApiTurnos.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("MotivoCancelacion")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("SedeId")
+                        .HasColumnType("int");
 
                     b.HasKey("NumeroTurno");
 
+                    b.HasIndex("SedeId");
+
                     b.ToTable("Turnos");
+                });
+
+            modelBuilder.Entity("Kiosco.Turno", b =>
+                {
+                    b.HasOne("Kiosco.Sede", null)
+                        .WithMany()
+                        .HasForeignKey("SedeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
