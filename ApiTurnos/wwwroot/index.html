@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Turno actual</h1>
+    <h2 id="turno">—</h2>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <script>
+        async function iniciar() {
+    const respuesta = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ usuario: "operador", clave: "Kioscos2026" })
+    });
+
+    const datos = await respuesta.json();
+        const conexion = new signalR.HubConnectionBuilder()
+            .withUrl("/hubs/turnos", { accessTokenFactory: () => datos.token })
+            .build();
+
+        conexion.on("TurnoLlamado", numero => {
+            document.getElementById("turno").textContent = numero;
+        });
+
+        conexion.start();
+        }
+
+iniciar();
+    </script>
+</body>
+</html>
